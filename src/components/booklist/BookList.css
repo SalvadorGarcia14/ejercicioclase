@@ -1,0 +1,7 @@
+.book-list {
+  width: 100%;
+}
+
+.book-list .row {
+  justify-content: center;
+}

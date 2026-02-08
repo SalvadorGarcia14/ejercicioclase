@@ -1,0 +1,14 @@
+.add-book-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.add-book-form .card {
+  box-shadow:
+    0 0 30px rgba(120, 170, 255, 0.15),
+    inset 0 0 20px rgba(255, 200, 120, 0.05);
+}
+
+.add-book-form textarea {
+  resize: vertical;
+}

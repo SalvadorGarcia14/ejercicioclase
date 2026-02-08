@@ -1,0 +1,62 @@
+.carrito {
+  position: fixed;
+  /* Ajusta este valor si cambias la altura del header/nav */
+  --carrito-offset: clamp(140px, 22vh, 220px);
+  top: var(--carrito-offset);
+  right: 0;
+  width: min(360px, 100vw);
+  max-width: 100%;
+  height: calc(100vh - var(--carrito-offset));
+  background: linear-gradient(#0f1b26, #05080c);
+  color: #e8ddc4;
+  box-shadow: -8px 0 25px rgba(0, 0, 0, 0.8);
+  transition: transform 0.4s ease;
+  transform: translateX(100%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.carrito.activo {
+  transform: translateX(0);
+}
+
+.carrito-header,
+.carrito-footer {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 215, 150, 0.2);
+}
+
+.carrito-body {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.carrito-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.cantidad-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.cantidad-controls button {
+  background: #1c2b3a;
+  color: #ffd27f;
+  border: none;
+  padding: 0.3rem 0.6rem;
+}
+
+.resumen-compra {
+  text-align: center;
+}
+
+.descuento {
+  color: #7cffc1;
+}

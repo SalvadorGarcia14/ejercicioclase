@@ -1,0 +1,101 @@
+/* ================================
+   BookCard – Pergamino Arcano
+================================ */
+
+/* Card base */
+.card.book-card {
+  height: 100%;
+  overflow: hidden;
+
+  /* Anulamos colores base de Bootstrap */
+  --bs-card-bg: transparent;
+  --bs-body-color: #e2d7be;
+}
+
+/* ================================
+   Imagen
+================================ */
+.card.book-card img {
+  height: 220px;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05);
+}
+
+/* ================================
+   Cuerpo – Fondo arcano
+================================ */
+.card.book-card .card-body {
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(
+    rgba(20, 28, 35, 0.96),
+    rgba(12, 18, 24, 0.96)
+  );
+
+  padding: 1.1rem;
+  color: #e8ddc4;
+}
+
+/* ================================
+   Título del libro
+================================ */
+.card.book-card .card-title {
+  color: #fed400;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  margin-bottom: 0.5rem;
+
+  text-shadow:
+    0 0 6px rgba(255, 200, 120, 0.35);
+}
+
+/* ================================
+   Texto / descripción
+================================ */
+.card.book-card .card-text {
+  color: #e2d7be;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-top: 0.4rem;
+
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.65);
+}
+
+/* Metadatos destacados */
+.card.book-card .card-text strong {
+  color: #ffd27f;
+  font-weight: 500;
+}
+
+/* ================================
+   Botón "Ver más"
+================================ */
+.card.book-card button {
+  margin-top: auto;
+  padding-left: 0;
+
+  color: #8fc6ff;
+  font-size: 0.9rem;
+  text-align: left;
+
+  text-shadow: 0 0 6px rgba(120, 170, 255, 0.35);
+}
+
+.card.book-card button:hover {
+  color: #ffd27f;
+}
+
+/* ================================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+  .card.book-card img {
+    height: 180px;
+  }
+
+  .card.book-card .card-text {
+    font-size: 0.9rem;
+  }
+}

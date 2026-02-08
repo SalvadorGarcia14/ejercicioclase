@@ -1,0 +1,205 @@
+/* ================================
+   Reset + Fondo Azeroth
+================================ */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #1b2a35, #0c141b 60%),
+    linear-gradient(#0c141b, #05080c);
+  color: #e6dcc7;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ================================
+   Animaciones mágicas base
+================================ */
+.app-shell {
+  animation: appFadeIn 700ms ease-out both;
+}
+
+.magic-reveal {
+  animation: contentRise 900ms 120ms ease-out both;
+}
+
+/* Root React */
+#root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================================
+   Navbar
+================================ */
+.navbar {
+  width: 100%;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(20, 30, 38, 0.95),
+      rgba(10, 15, 20, 0.95)
+    );
+  border-bottom: 1px solid rgba(255, 215, 150, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* Contenido centrado */
+.navbar > .container,
+.navbar > .container-fluid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+}
+
+/* ================================
+   Contenido principal
+================================ */
+main.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ================================
+   Tipografía épica
+================================ */
+h1,
+h2,
+h3 {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #f5e6c8;
+  text-shadow:
+    0 0 8px rgba(255, 200, 120, 0.25),
+    0 0 16px rgba(120, 170, 255, 0.15);
+  animation: titleGlow 4s ease-in-out infinite;
+}
+
+/* ================================
+   Links
+================================ */
+a {
+  color: #7fbaff;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #ffd27f;
+}
+
+/* ================================
+   Cards (Aura mágica)
+================================ */
+.card {
+  background:
+    linear-gradient(
+      rgba(30, 40, 50, 0.95),
+      rgba(15, 20, 25, 0.95)
+    );
+  border: 1px solid rgba(255, 215, 150, 0.15);
+  border-radius: 10px;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.6),
+    inset 0 0 15px rgba(255, 200, 120, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(120, 170, 255, 0.2);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -40% -40%;
+  background:
+    radial-gradient(circle, rgba(255, 235, 180, 0.18) 0 6px, transparent 7px),
+    radial-gradient(circle, rgba(120, 190, 255, 0.15) 0 4px, transparent 5px);
+  background-size: 120px 120px, 180px 180px;
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  animation: sparkleDrift 10s linear infinite;
+  pointer-events: none;
+}
+
+/* ================================
+   Keyframes
+================================ */
+@keyframes appFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contentRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes titleGlow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 8px rgba(255, 200, 120, 0.25),
+      0 0 16px rgba(120, 170, 255, 0.15);
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgba(255, 200, 120, 0.45),
+      0 0 26px rgba(120, 170, 255, 0.3);
+  }
+}
+
+@keyframes sparkleDrift {
+  0% {
+    transform: translate3d(-8%, -8%, 0);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0);
+  }
+  100% {
+    transform: translate3d(-8%, -8%, 0);
+  }
+}
+
+/* ================================
+   Responsive
+================================ */
+@media (max-width: 576px) {
+  main.container {
+    padding: 1.5rem 0.75rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}
